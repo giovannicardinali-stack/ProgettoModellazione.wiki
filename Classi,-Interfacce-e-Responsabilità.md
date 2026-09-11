@@ -31,7 +31,25 @@ Estende la classe astratta Occupant e rappresenta un oggetto che si trova sulla 
 Responsabilità principali:
 1. Rappresentazione dell'oggetto nell'ambiente e nell'inventario: Conserva le informazioni identificative dell'oggetto, inclusa una descrizione testuale usata dall'interfaccia grafica. 
 2. Incapsulamento di un Effect: mantiene il riferimento all’effetto associato che verrà letto ed eseguito al momento dell’utilizzo
-3. Invocazione dell'Effetto (use): Espone il metodo use(Player player) che applica l'effetto associato al giocatore passato come parametro. 
+3. Invocazione dell'Effetto (use): Espone il metodo use(Player player) che applica l'effetto associato al giocatore passato come parametro.
+
+### Effect
+Interfaccia che definisce il contratto per l'applicazione di un qualsiasi effetto contenuto in un Collectible. 
+Responsabilità:
+1. Incapsula l'algoritmo di modifica dello stato del Player all'interno del metodo applyEffect(Player player).
+Favorisce l'estensibilità, permettendo di introdurre nuove tipologie di consumabili (es. pozioni di cura, potenziamenti di attacco, scudi) creando semplicemente classi concrete che implementano l'interfaccia, senza dover modificare Player, Collectible o le classi di controllo.
+
+### PowerEnhancementEffectù
+Implementazione concreta dell'interfaccia Effect che definisce un potenziamento della statistica di attacco del giocatore.
+Responsabilità:
+1. Riceve ed incapsula tramite costruttore il valore numerico dell'incremento di potenza. 
+2. Esecuzione dell'Effetto: Nel metodo applyEffect(Player player), legge la potenza attuale del giocatore e vi somma il valore del bonus
+ 
+
+### Coordinates
+Classe che incapsula la posizione di una casella o di un'entità all'interno del tabellone di gioco (GameBoard).
+Responsabilità:
+1. Definisce l’uguaglianza basata sulle coordinate, grazie all’override di equals
 
 
 
