@@ -2,7 +2,7 @@ Il software è un gioco di ruolo (RPG) con grafica 2D sviluppato in Java con l�
 
 Le funzionalità principali sono:
 * iniziare una nuova partita o caricarne una già esistente
-* muoversi nella mappa di gioco tramite i tasti WASD
+* muovere il player nella mappa di gioco tramite i tasti WASD
 * Interazione e combattimento con NPC 
 * Raccoglimento ed utilizzo di oggetti (power-up) per incrementare le statistiche.
 * Progressione tra i livelli di gioco
