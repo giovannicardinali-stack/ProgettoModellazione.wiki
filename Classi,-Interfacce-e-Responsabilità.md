@@ -185,8 +185,8 @@ Responsabilità Specifiche
 3. Tracciamento dei Personaggi e dei Nemici: Utilizza le Java Stream API per estrarre l'istanza del Player (getPlayer) e contare gli NPC ancora ostili sulla plancia (countHostileNPC), parametro essenziale per decretare il completamento di un piano.
 4. Geometria del Movimento e Confini (getAdjacentCoordinates, isWithinBounds): Calcola la coordinata di destinazione in base alla direzione ricevuta tramite espressioni switch e ne valida la correttezza rispetto alle dimensioni della mappa (mapSize).
 
-
-
+### Main
+La classe Main costituisce l'entry point dell'applicazione JavaFX. Il suo compito principale è inizializzare l'ambiente grafico, assemblare i componenti del sistema tramite iniezione manuale delle dipendenze e avviare il flusso di gioco. 
 
 
 
