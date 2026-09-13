@@ -1,11 +1,15 @@
-La persistenza viene garantita grazie ad Hibernate.
-In particolare, ogni volta che si salva la partita attuale, hibernate viene utilizzato per salvare su un DB H2 tutti gli elementi “volatili” che si trovano sulla mappa, ovvero:
-* Item
-* NPC
-* Player e relativo inventario
+I dati di gioco sono modellati a oggetti nel dominio e persistiti su database relazionale (H2) sfruttando le specifiche JPA e il framework Hibernate. Ogni entità principale è annotata (@Entity, @Table) per mappare direttamente le tabelle del database.
+Tutti gli elementi che occupano una posizione sulla mappa derivano dalla classe astratta Occupant, la quale gestisce le proprietà comuni. Sotto di essa si dirama una gerarchia polimorfica
+* Player: Rappresenta il personaggio giocante, che detiene lo stato corrente (livello, forza, punti salute) e un inventario di oggetti collezionabili.
+* NPC: Gestisce i personaggi non giocabili presenti nel mondo di gioco.
+* Collectible: Rappresenta gli oggetti raccoglibili, che possono essere posseduti sulla mappa o inseriti nell'inventario.
 * 
+In particolare, ogni volta che si salva la partita attuale, Hibernate viene utilizzato per salvare su un DB H2 tutti gli elementi “volatili” che si trovano sulla mappa, ovvero Player (con relativo inventario), NPC e Collectible
 Queste tre sono le categorie di oggetti che potrebbero in qualche modo cambiare posizione o non esistere più sulla mappa (il player si può muovere, un item può essere raccolto/consumato, un NPC può essere sconfitto), di conseguenza sono le entità che vengono salvate sul DB.
 Infatti per ragioni di ottimizzazione, la scelta migliore era quella di non salvare direttamente l’intera Gameboard, dato che tutti gli oggetti “fissi” (ad esempio i muri), vengono generati nuovamente grazie al metodo generateExistantMap().
+Inoltre, esiste una relazione di tipo One-to-One (@OneToOne) tra l'oggetto Collectible e il suo effetto (Effect, es. PowerEnhancementEffect). Questo permette di organizzare i dati in modo modulare, dove un oggetto di gioco è associato a una strategia di modifica dello stato del giocatore senza duplicare logiche o tabelle rigide.
+
+
 
 ***
 
