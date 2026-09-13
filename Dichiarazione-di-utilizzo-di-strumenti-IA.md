@@ -2,3 +2,4 @@ Durante lo sviluppo del progetto, sono stati utilizzati strumenti di intelligenz
 1. Ottenere supporto per l'implementazione della persistenza, in particolare per la sintassi del codice necessario per Hibernate/H2
 2. aiuto generale per alcune porzioni di codice, ovviamente previa comprensione
 3. Aiuto nell'apprendimento e implementazione dell'interfaccia grafica tramite JavaFX, trattandosi della prima esperienza di sviluppo di una applicazione in ambito videoludico
+In ogni caso la comprensione di ciò che l'IA proponeva è stata fondamentale
