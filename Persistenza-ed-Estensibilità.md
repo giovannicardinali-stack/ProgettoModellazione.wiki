@@ -9,7 +9,6 @@ Infatti per ragioni di ottimizzazione, la scelta migliore era quella di non salv
 
 ***
 
-Estensibilità
 L'architettura del progetto è stata progettata applicando rigorosamente i principi SOLID, in particolare il principio Open/Closed (OCP) e il Dependency Inversion (DIP) per garantire che l'introduzione di nuove funzionalità avvenga senza la necessità di modificare il codice esistente.
 L'utilizzo dell'interfaccia CombatHandler disaccoppia l'InteractionHandler dalla logica di scontro. Questo consente di introdurre nuove meccaniche di lotta (es. combattimento a turni, basato su dadi o su abilità speciali) semplicemente creando una nuova classe che implementa l'interfaccia, lasciando del tutto inalterati i controller e la gestione delle interazioni generali.
 Grazie all'astrazione fornita da PersistanceManager, la logica di business è completamente indipendente dal meccanismo di memorizzazione sottostante. È possibile aggiungere nuove modalità di salvataggio (es. esportazione su file JSON, XML o l'uso di un ORM differente da Hibernate) creando una nuova classe concreta che implementa l'interfaccia, senza impattare i flussi di gioco.
