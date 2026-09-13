@@ -151,6 +151,32 @@ Responsabilità
 4. Ripristino e Ricostruzione del Mondo di Gioco: Interroga il database al caricamento per estrarre lo stato persistito, individua i progressi del giocatore (es. il livello corrente) per aggiornare eventualmente il generatore di mappe, e ripopola la plancia posizionando dinamicamente gli elementi volatili nelle coordinate salvate.
 
 
+### GameView
+Gestisce l'intera interfaccia grafica utente (GUI) dell'applicazione basandosi sul framework JavaFX, occupandosi della presentazione visiva dello stato di gioco, dei menu e dei componenti di controllo.
+Responsabilità
+1. Gestione della Navigazione e del Focus: Gestisce la transizione tra il menu principale (showMainMenu) e la schermata di gioco (showGameView), assicurando il corretto riposizionamento del focus sulla finestra per la ricezione degli input da tastiera.
+Separazione della Vista (Model-View-Controller): Isola completamente gli elementi di presentazione grafica dai controller di logica e dai modelli di dominio
+2. Gestione dei Componenti Visivi e Layout: Organizza l'interfaccia principale tramite un layout a griglia (GridPane per la mappa) e pannelli laterali (BorderPane e VBox per le statistiche del giocatore, l'inventario e la barra dei messaggi di log).
+Rendering Dinamico della Mappa (updateMapView): Pulisce e ricostruisce la griglia visiva iterando sugli elementi della mappa (IGameBoard), delegando al TileRenderer la creazione delle singole tile grafiche basate sugli occupanti.
+3. Aggiornamento dello Stato dell'Interfaccia (updateInventoryView, updatePlayerStatsUI): Sincronizza in tempo reale le statistiche del giocatore (salute e forza) e gli elementi dell'inventario (con pulsanti interattivi per l'utilizzo degli oggetti collezionabili).
+
+### Game Controller
+Rappresenta il controller principale dell'architettura MVC (Model-View-Controller) dell'applicazione. Funge da vero e proprio orchestratore centrale del sistema, mettendo in comunicazione la logica di dominio (IGameBoard, Player, gli Handler di movimento e interazione), il livello di persistenza (PersistanceManager) e l'interfaccia grafica JavaFX (GameView).
+Responsabilità Principali
+1. Coordinamento del Flusso di Gioco: Riceve gli input e gli eventi dal sistema (es. tentativi di interazione, movimento, utilizzo degli oggetti) e li smista ai rispettivi componenti di dominio (MovementHandler e InteractionHandler).
+Gestione della Avanzamento dei Livelli (advanceToNextLevel, setupNextLevelEnvironment): Rileva il completamento di un livello (sconfitta di tutti i nemici), incrementa il livello corrente, configura le nuove coordinate di spawn e reinizializza il generatore di mappa (LevelMapGenerator) per la plancia di gioco.
+2. Orchestratore della Persistenza (saveCurrentGame, loadGame): Gestisce il salvataggio automatico/manuale dello stato corrente e coordina il ripristino di una partita salvata (applyLoadedBoardState), riconfigurando la plancia, il giocatore e riallineando le coordinate degli handler.
+Sincronizzazione della Vista (notifyViewChanges, notifyGameLoadedSuccessfully): Centralizza le chiamate di aggiornamento verso la GameView per riflettere in tempo reale le variazioni di salute, forza, mappa di gioco e composizione dell'inventario.
+3. Gestione dell'Uso degli Oggetti (handleItemUse): Delega all'entità Player l'applicazione degli effetti degli oggetti collezionabili (Collectible) e notifica la vista per aggiornare l'interfaccia.
+
+### Interfaccia IGameBoard 
+Interfaccia che costituisce il contratto fondamentale per la rappresentazione e la gestione dello spazio di gioco. Definisce le operazioni necessarie per manipolare la griglia, posizionare le entità e tracciare lo stato generale del livello corrente.
+Responsabilità Principali
+1. Gestione Spaziale della Griglia: Mantiene la mappatura tra le coordinate (Coordinates) e le entità presenti (Occupant), fornendo metodi di interrogazione e modifica della mappa (addOccupant, removeOccupant, cellIsEmpty, getOccupantCoordinates).
+2. Calcoli Spaziali e Confini: Espone la logica per la verifica dei limiti della griglia (isWithinBounds) e per il calcolo delle celle adiacenti lungo una direzione (getAdjacentCoordinates), fondamentale per il movimento e le interazioni.
+3. Controllo dello Stato del Livello: Gestisce il tracciamento del livello corrente (getLevel, incrementLevel) e il conteggio dei nemici rimasti (countHostileNPC), parametro chiave per rilevare il completamento del piano.
+4. Sincronizzazione e Ripristino: Offre metodi per lo svuotamento (clear) e il ripopolamento massivo della mappa (copyOccupantsFrom), utilizzati durante il cambio di livello o il caricamento di una partita salvata.
+
 
 
 
