@@ -177,6 +177,13 @@ Responsabilità Principali
 3. Controllo dello Stato del Livello: Gestisce il tracciamento del livello corrente (getLevel, incrementLevel) e il conteggio dei nemici rimasti (countHostileNPC), parametro chiave per rilevare il completamento del piano.
 4. Sincronizzazione e Ripristino: Offre metodi per lo svuotamento (clear) e il ripopolamento massivo della mappa (copyOccupantsFrom), utilizzati durante il cambio di livello o il caricamento di una partita salvata.
 
+### GameBoard
+Rappresenta l'implementazione concreta dell'interfaccia IGameBoard. Gestisce in memoria lo stato della griglia di gioco, il posizionamento spaziale delle entità e il tracciamento della progressione dei livelli.
+Responsabilità Specifiche
+1. Mappatura Spaziale delle Entità: Mantiene lo stato del mondo tramite una mappa HashMap<Coordinates, Occupant>, che permette l'accesso ottimizzato agli occupanti posizionati sulle varie celle.
+2. Gestione Collisioni e Transitabilità (cellIsEmpty): Verifica se una cella è libera o attraversabile, distinguendo tra celle vuote e celle occupate da entità non solide (es. collezionabili o calpestabili).
+3. Tracciamento dei Personaggi e dei Nemici: Utilizza le Java Stream API per estrarre l'istanza del Player (getPlayer) e contare gli NPC ancora ostili sulla plancia (countHostileNPC), parametro essenziale per decretare il completamento di un piano.
+4. Geometria del Movimento e Confini (getAdjacentCoordinates, isWithinBounds): Calcola la coordinata di destinazione in base alla direzione ricevuta tramite espressioni switch e ne valida la correttezza rispetto alle dimensioni della mappa (mapSize).
 
 
 
